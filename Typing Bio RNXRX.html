@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RNXRX</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#000;
+  display:grid;
+  place-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+.stage{
+  width:1366px;
+  height:768px;
+  position:relative;
+  overflow:hidden;
+  background:#000;
+}
+
+/* VIDEO */
+.video-layer{
+  position:absolute;
+  inset:0;
+}
+
+.video-layer video{
+  position:absolute;
+  top:50%;
+  left:50%;
+  min-width:100%;
+  min-height:100%;
+  transform:translate(-50%,-50%);
+  object-fit:cover;
+}
+
+/* TEXTO */
+.text{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:6vh 6vw;
+
+  font-family:"Arial Black","Helvetica Neue",sans-serif;
+  font-weight:900;
+  font-style:italic;
+  letter-spacing:-0.12em;
+  line-height:1.1;
+  text-align:center;
+  text-transform:uppercase;
+
+  color:#000;
+  background:#000;
+  mix-blend-mode:screen;
+
+  max-width:90%;
+  word-break:break-word;
+
+  transition:color 0.2s ease;
+}
+
+/* hover limpio */
+.stage:hover .text{
+  color:#fff;
+}
+
+/* cursor typing */
+.cursor{
+  display:inline-block;
+  width:0.08em;
+  height:1em;
+  background:#fff;
+  margin-left:4px;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  0%,50%,100%{opacity:1;}
+  25%,75%{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stage">
+
+  <div class="video-layer">
+    <video autoplay muted loop playsinline>
+      <source src="video.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="text" id="text"></div>
+
+</div>
+
+<script>
+const FULL_TEXT = "RNXRX develops a club sound defined by striking industrial minimalism, dense textures, and hypnotic rhythmic precision, seamlessly blending 4x4 patterns with broken beats. His productions, balancing abrasion and restrained tension, aim to generate a direct physical impact on the dancefloor.";
+
+const el = document.getElementById("text");
+
+let i = 0;
+const speed = 16;
+
+/* 🔥 ajuste inteligente */
+function fitText(){
+  const parent = el.parentElement;
+  let size = 80;
+  let min = 14;
+
+  el.style.fontSize = size + "px";
+
+  while(
+    (el.scrollHeight > parent.clientHeight || el.scrollWidth > parent.clientWidth)
+    && size > min
+  ){
+    size -= 1;
+    el.style.fontSize = size + "px";
+  }
+}
+
+/* ✨ typing suave */
+function type(){
+  if(i <= FULL_TEXT.length){
+    el.innerHTML = FULL_TEXT.slice(0, i) + '<span class="cursor"></span>';
+    fitText();
+    i++;
+    setTimeout(type, speed);
+  } else {
+    // quitar cursor al final (opcional)
+    setTimeout(()=>{
+      el.textContent = FULL_TEXT;
+    }, 1200);
+  }
+}
+
+/* iniciar */
+type();
+
+window.addEventListener("resize", fitText);
+</script>
+
+</body>
+</html>
